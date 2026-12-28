@@ -2,15 +2,15 @@
 
 Este repositório reúne o levantamento exploratório de bases públicas sobre emendas parlamentares, consultas realizadas, arquivos extraídos e testes iniciais de correspondência entre fontes.
 
-**Etapa atual:** mapeamento e avaliação das fontes de dados. A pergunta de pesquisa, o recorte territorial e temporal, as hipóteses e a estratégia metodológica ainda não foram definidos. Esses pontos permanecem em aberto para discussão com o orientador.
+Etapa atual: mapeamento e avaliação das fontes de dados. A pergunta de pesquisa, o recorte territorial e temporal, as hipóteses e a estratégia metodológica ainda não foram definidos. Esses pontos permanecem em aberto para discussão com o orientador.
 
 ## Por onde começar
 
 A leitura recomendada é:
 
-1. **[Levantamento das bases](documentos/levantamento_bases.md)** — síntese organizada das fontes consultadas, informações disponíveis, limitações e situação de cada base.
-2. **[Caso de teste: emenda 201527350020](documentos/caso_teste_emenda_201527350020.md)** — demonstração do cruzamento exploratório entre Portal da Transparência, CMO, SIOP e Diário Oficial da União.
-3. **[Histórico integral do levantamento](documentos/historico_levantamento.md)** — registro detalhado acumulado durante a exploração, preservado para consulta e rastreabilidade. Algumas notas intermediárias registram etapas anteriores; para a situação consolidada, consulte os dois documentos anteriores.
+1. [Levantamento das bases](documentos/levantamento_bases.md) — síntese organizada das fontes consultadas, informações disponíveis, limitações e situação de cada base.
+2. [Caso de teste: emenda 201527350020](documentos/caso_teste_emenda_201527350020.md) — demonstração do cruzamento exploratório entre Portal da Transparência, CMO, SIOP e Diário Oficial da União.
+3. [Histórico integral do levantamento](documentos/historico_levantamento.md) — registro detalhado acumulado durante a exploração, preservado para consulta e rastreabilidade. Algumas notas intermediárias registram etapas anteriores; para a situação consolidada, consulte os dois documentos anteriores.
 
 ## Estrutura do repositório
 
