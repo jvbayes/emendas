@@ -370,3 +370,267 @@ O SIOP foi identificado como uma fonte complementar ao Portal da Transparência,
 A consulta exploratória de 2015 e a extração dos itens RP 6 foram realizadas. O painel também foi utilizado para examinar valores agregados por tipo de autor, região, unidade da Federação e partido.
 
 O principal ponto ainda pendente é identificar uma chave de ligação confiável entre os itens de despesa do SIOP e as emendas individualizadas no Portal da Transparência.
+
+## Complemento do levantamento e teste de integração
+
+### Registro de uma emenda individual para teste
+
+Foi selecionada uma emenda de 2015 no Portal da Transparência para servir como caso de teste de integração com o SIOP e outras fontes.
+
+| Campo | Informação |
+|---|---|
+| Código da emenda | 201527350020 |
+| Ano | 2015 |
+| Autor | Acelino Popó |
+| Número da emenda | 20 |
+| Tipo | Emenda Individual - Transferências com Finalidade Definida |
+| Localidade da emenda | Muritiba - BA |
+| Valor empenhado | R$ 500.000,00 |
+| Valor liquidado | R$ 0,00 |
+| Valor pago | R$ 0,00 |
+| Restos a pagar pagos | R$ 500.000,00 |
+| Função | 27 - Desporto e lazer |
+| Subfunção | 812 - Desporto comunitário |
+| Programa | 2035 - Esporte, Cidadania e Desenvolvimento |
+| Ação | 5450 - Implantação e Modernização de Infraestrutura para Esporte Educacional, Recreativo e de Lazer |
+| Plano orçamentário | 0000 - Despesas diversas |
+
+O detalhamento da página informa 17 documentos relacionados e um convênio ou acordo relacionado. Os documentos ainda precisam ser abertos e examinados para identificar números de empenho, liquidação e pagamento e verificar sua relação com os registros do SIAFI.
+
+O código 201527350020 pode ser decomposto, para fins de investigação, em exercício 2015, código de autor 2735 e número sequencial 0020. Essa decomposição deverá ser confirmada com o painel do SIOP e a documentação de identificação da emenda.
+
+O valor pago de R$ 0,00 não significa necessariamente ausência de desembolso. A página também informa R$ 500.000,00 em restos a pagar pagos. Restos a pagar correspondem a despesas empenhadas em um exercício e pagas em exercícios posteriores. Portanto, as duas colunas precisam ser mantidas separadas.
+
+Documento original da emenda disponibilizado pela Comissão Mista de Orçamento, linkado pelo Portal:
+http://www.camara.gov.br/internet/comissao/index/mista/orca/orcamento/OR2015/emendas/despesa/ANDRELUF_AV_LOA_AUTOR2_2735.pdf#page=20
+
+### Esclarecimento adicional sobre os dados do SIOP
+
+A documentação do SIOP distingue três origens de informação no Cubo de Execução Orçamentária do BI: SIAFI, SIOP e EMENDAS. Cada origem possui nível de detalhamento e métricas próprias.
+
+Para consultas individualizadas por número de emenda, a documentação indica a métrica "Emenda Aprovada (Dotação Atual", da origem EMENDAS/SIOP. Para acompanhar a execução financeira por emenda RP 6 ou RP 7, podem ser utilizadas métricas de origem SIAFI, como autorizado, empenhado, empenhado liquidado e pago.
+
+Isso explica uma limitação da extração SPARQL já realizada: o arquivo siop_rp6_2015.csv contém itens de despesa e suas classificações, mas não apresenta diretamente o código da emenda ou o parlamentar. O detalhamento por número de emenda deve ser procurado no painel de emendas ou no cubo/BI apropriado, e não presumido a partir do identificador URI do item.
+
+O painel público de Emendas Parlamentares Individuais permite agrupar os resultados por autor, tipo de autor, partido, UF do autor, número da emenda, órgão, unidade orçamentária, ação orçamentária, localizador, GND e modalidade de aplicação.
+
+A documentação também alerta que o número no final da URI de um item de despesa é um sequencial interno que pode mudar a cada atualização dos dados. Esse número não deve ser utilizado como identificador estável de uma programação ou de uma emenda.
+
+Outro cuidado é que, na base orçamentária, dotações inicial e atualizada aparecem no elemento de despesa 00, enquanto PLOA e valores de execução aparecem nos elementos detalhados. Consultas que agrupam por elemento de despesa podem, portanto, apresentar essas medidas em linhas diferentes. Não se deve interpretar zeros isolados como ausência de orçamento ou de execução sem considerar essa estrutura.
+
+### Bases complementares identificadas
+
+#### Tesouro Transparente
+
+Fonte:
+https://www.tesourotransparente.gov.br/ckan/dataset/emendas-parlamentares-individuais-e-de-bancada
+
+Disponibiliza um arquivo CSV sobre repasses de emendas parlamentares individuais e de bancada para estados, municípios e Distrito Federal.
+
+Metadados consultados:
+- Início da série: janeiro de 2015.
+- Frequência de atualização: mensal.
+- Formato: CSV.
+- Tamanho observado do recurso: aproximadamente 68,5 MiB.
+- Última atualização indicada no catálogo consultado: 11 de dezembro de 2026.
+
+Unidade de observação: registros de repasses, conforme o dicionário de dados.
+
+Utilidade: complementar a análise dos valores transferidos aos entes federativos e comparar informações de repasses com as registradas no Portal da Transparência.
+
+Pendências: baixar o dicionário de dados, identificar a granularidade exata do registro e verificar quais campos permitem relacionar cada repasse à emenda, ao ente beneficiário e ao exercício.
+
+#### Transferegov.br
+
+Fonte:
+https://api-publica.transferegov.gestao.gov.br/
+Documentação geral:
+https://www.gov.br/transferegov/pt-br/ferramentas-gestao/api-de-dados-abertos-transferegov.br
+
+O novo portal de APIs disponibiliza dados estruturados de diferentes módulos. O módulo de Transferências Especiais é específico para emendas parlamentares individuais nessa modalidade e apresenta informações de emendas, pagamentos e execução, com filtros por localidade, parlamentar, ano e situação.
+
+Unidade de observação: registros de emendas e de execução das transferências especiais, conforme os endpoints e seus modelos de dados.
+
+Utilidade: estudar a modalidade de transferência especial, incluindo planos de ação, pagamentos e informações sobre a execução dos recursos nos entes beneficiários.
+
+Limitação: não representa todas as emendas individuais. Seu escopo é o das transferências especiais, não devendo ser utilizado como substituto do Portal da Transparência para emendas com finalidade definida.
+
+Pendências: examinar o modelo de dados, endpoints, cobertura temporal e identificadores disponíveis. A documentação informa que o ambiente de APIs foi atualizado em 2026; deve-se utilizar o novo portal, não presumir que os endereços antigos continuam sendo a referência principal.
+
+#### Senado Federal - Siga Brasil
+
+Fonte:
+https://www12.senado.leg.br/orcamento/sigabrasil
+Painel Emendas:
+https://www9qs.senado.leg.br/extensions/Siga_Brasil_Emendas/Siga_Brasil_Emendas.html
+
+O Siga Brasil integra informações do SIAFI e de outras bases de dados sobre planos e orçamentos públicos. O acesso público é disponibilizado por meio de painéis e relatórios.
+
+O Painel Emendas permite acompanhar valores autorizados, emendas por autor e informações de favorecidos e pagamentos. A orientação pública do Senado identifica a coluna "Pago (inclui RP)" como valor efetivamente desembolsado, incluindo restos a pagar, e indica a coluna "Emenda (Número/Ano)" para identificar a emenda.
+
+Unidade de observação: emenda, autor e registro de pagamento/favorecido, conforme a visualização selecionada.
+
+Utilidade: fonte especialmente relevante para conferir a execução financeira e os beneficiários de emendas individualizadas, podendo complementar o Portal da Transparência.
+
+Pendência: consultar a emenda 201527350020 e verificar se o Siga Brasil apresenta o pagamento de R$ 500.000,00 incluindo restos a pagar, além do município favorecido.
+
+#### Câmara dos Deputados - Dados Abertos e documentos orçamentários
+
+Fonte:
+https://dadosabertos.camara.leg.br/swagger/api.html
+
+A API de Dados Abertos permite consultar informações sobre deputados, proposições, autores e tramitações. A Câmara também disponibiliza arquivos para download de conjuntos de dados legislativos.
+
+Unidade de observação: deputado, proposição e tramitação, conforme o conjunto de dados.
+
+Utilidade: complementar informações sobre a trajetória legislativa dos parlamentares e consultar documentos originais da elaboração do orçamento. No caso de 2015, o próprio Portal da Transparência direciona para um documento da Comissão Mista de Orçamento relacionado à emenda selecionada.
+
+Limitação: a API geral de proposições não deve ser tratada como uma base pronta de execução de emendas orçamentárias. Para estudar a execução financeira, devem ser priorizados Portal da Transparência, SIOP e Siga Brasil.
+
+#### IBGE
+
+Fonte:
+https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9088-produto-interno
+SIDRA:
+https://sidra.ibge.gov.br/
+
+O IBGE disponibiliza indicadores demográficos e socioeconômicos. Entre as informações de interesse estão população municipal, PIB municipal e PIB per capita. A tabela SIDRA 5938 reúne informações do Produto Interno Bruto dos Municípios.
+
+Unidade de observação: município e ano.
+
+Identificador potencial: código IBGE do município.
+
+Utilidade: permitir cálculos per capita e contextualizar a distribuição territorial das emendas em relação ao tamanho e às características econômicas dos municípios.
+
+Pendência: selecionar indicadores e séries compatíveis com o período da análise e registrar as tabelas efetivamente utilizadas.
+
+#### Siconfi - Tesouro Nacional
+
+Fonte:
+https://siconfi.tesouro.gov.br/
+Painel Contas Públicas do Brasil:
+https://siconfi.tesouro.gov.br/siconfi/pages/public/conteudo/conteudo.jsf?id=55903
+Documentação da API:
+https://apidatalake.tesouro.gov.br/docs/siconfi
+
+O Siconfi reúne informações contábeis, fiscais e orçamentárias declaradas pelos entes subnacionais. Entre os demonstrativos de interesse estão:
+- DCA - Declaração das Contas Anuais.
+- RREO - Relatório Resumido da Execução Orçamentária.
+- RGF - Relatório de Gestão Fiscal.
+- MSC - Matriz de Saldos Contábeis.
+
+A API de dados abertos permite consultas automatizadas e retorna dados em JSON, com paginação.
+
+Unidade de observação: ente federativo, demonstrativo, período e conta/indicador.
+
+Identificador potencial: código do ente e código IBGE, conforme o endpoint e o conjunto de dados utilizados.
+
+Utilidade: construir indicadores de receitas, despesas, investimentos, transferências e situação fiscal dos municípios, permitindo examinar associações entre recebimento de emendas e características fiscais locais.
+
+Pendência: selecionar demonstrativos e variáveis específicas, evitando combinar indicadores com periodicidades ou conceitos contábeis diferentes.
+
+#### Tribunal Superior Eleitoral - TSE
+
+Fonte:
+https://dadosabertos.tse.jus.br/
+
+O Portal de Dados Abertos do TSE disponibiliza informações sobre candidaturas, eleitorado e resultados eleitorais.
+
+Unidade de observação: candidatura, eleição, partido e localidade eleitoral, conforme o conjunto de dados.
+
+Variáveis de interesse:
+- Identificador da candidatura;
+- Nome do candidato;
+- Partido;
+- Cargo;
+- Unidade da Federação;
+- Município;
+- Votação recebida;
+- Ano da eleição.
+
+Utilidade: complementar a análise de padrões territoriais e eleitorais de distribuição de emendas, permitindo investigar associações entre localidades contempladas e desempenho eleitoral de parlamentares.
+
+Limitações: a vinculação entre parlamentar e candidatura exige harmonização de nomes, partidos, mandatos e eleições. A votação municipal de um candidato não equivale automaticamente à destinação de uma emenda para aquele município.
+
+Pendência: verificar os arquivos de candidaturas e resultados da eleição correspondente ao mandato e ao exercício orçamentário estudado.
+
+#### Instituto de Pesquisa Econômica Aplicada - Ipea
+
+Fonte:
+https://repositorio.ipea.gov.br/
+
+O Ipea oferece estudos e publicações sobre emendas parlamentares, orçamento público, financiamento de políticas e desenvolvimento regional.
+
+Entre os trabalhos identificados:
+- Emendas parlamentares ao orçamento federal do Sistema Único de Saúde: 2014-2024.
+- Emendas parlamentares e financiamento municipal do Sistema Único de Saúde: evidências de impacto de transferências federais (2013-2023).
+- Repasses federais por emendas parlamentares: reconfiguração do financiamento municipal da saúde?
+
+Unidade de observação: depende de cada estudo e de suas bases de origem.
+
+Utilidade: fundamentação teórica, identificação de variáveis, compreensão de estratégias metodológicas e consulta a pesquisas anteriores.
+
+Limitação: o repositório do Ipea é principalmente uma fonte de estudos e publicações, não substituindo as bases administrativas primárias de emendas.
+
+#### Tribunal de Contas da União - TCU
+
+Fonte:
+https://www.tcu.gov.br/
+Pesquisa de documentos:
+https://pesquisa.apps.tcu.gov.br/
+
+O TCU disponibiliza auditorias, acórdãos e fiscalizações relacionadas à transparência, rastreabilidade e execução de emendas parlamentares.
+
+Utilidade: identificar limitações de rastreabilidade, critérios de fiscalização, problemas de transparência e aspectos institucionais que devem ser considerados no desenho da pesquisa.
+
+Limitação: trata-se principalmente de uma fonte documental e institucional, e não de uma base longitudinal pronta de emendas por município.
+
+Pendência: selecionar auditorias e acórdãos diretamente relacionados ao recorte e às modalidades de emendas estudadas.
+
+### Matriz comparativa das bases
+
+| Base | Unidade principal | Identificador ou chave potencial | Período identificado | Função no projeto | Situação |
+|---|---|---|---|---|---|
+| Portal da Transparência | Emenda, documento e favorecido | Código da emenda e identificador do documento | Emendas identificáveis desde 2014 na consulta explorada | Fonte principal de identificação e execução | Consultada |
+| SIOP - dados abertos | Item de despesa | Códigos de classificação; PTRES em fonte apropriada | RP 6 desde 2014; RP 7 desde 2017; RP 8 desde 2020; RP 9 de 2020 a 2022, segundo a documentação SPARQL | Estrutura orçamentária e execução | Consulta e extração realizadas |
+| SIOP - painel de emendas | Emenda e agregações | Autor e número da emenda | Conforme os exercícios disponíveis no painel | Detalhamento agregado por autor, número, ação e localizador | Painel consultado; teste individual pendente |
+| SIOP - BI/SIAFI/EMENDAS | Emenda e execução financeira | Número da emenda/PTRES | Detalhamento de RP 6 desde 2015 e RP 7 posteriormente, conforme manual | Execução detalhada por emenda | Documentação identificada; acesso e extração pendentes |
+| Siga Brasil | Emenda e pagamento/favorecido | Número/ano da emenda | Série a confirmar na consulta | Conferência de pagamento e beneficiário | Painel identificado |
+| Tesouro Transparente | Repasse | Campos do dicionário a verificar | Janeiro de 2015 em diante | Repasses a estados, municípios e DF | Base identificada |
+| Transferegov | Transferência especial/plano de ação/pagamento | Identificadores do modelo de dados a verificar | Cobertura a confirmar por endpoint | Acompanhamento das transferências especiais | API identificada |
+| Câmara dos Deputados | Deputado, proposição e tramitação | Identificador parlamentar e da proposição | Proposições com cobertura ampla, especialmente a partir de 2001 | Contexto legislativo e autoria | API identificada |
+| IBGE | Município/ano | Código IBGE | Depende do indicador | População, PIB e indicadores territoriais | Fonte identificada |
+| Siconfi | Ente/conta/período | Código do ente e código IBGE, conforme conjunto | Depende do demonstrativo | Indicadores fiscais municipais | API identificada |
+| TSE | Candidato/eleição/localidade | Identificador da candidatura e código da unidade eleitoral | Conforme eleições disponíveis | Dados eleitorais | Fonte identificada |
+| Ipea | Estudo/publicação | Referência bibliográfica | Conforme publicação | Literatura e metodologia | Estudos identificados |
+| TCU | Auditoria/acórdão/processo | Número do processo ou acórdão | Conforme documento | Controle, transparência e rastreabilidade | Fonte identificada |
+
+### Avaliação preliminar e prioridade de utilização
+
+Para evitar a coleta indiscriminada de dados, as fontes foram organizadas por função:
+
+1. Fontes centrais: Portal da Transparência e SIOP. São as principais fontes para identificar emendas, autoria, classificação orçamentária e execução.
+2. Fontes de validação e aprofundamento: Siga Brasil e Tesouro Transparente. Podem complementar informações de pagamento, beneficiários e repasses.
+3. Fonte especializada por modalidade: Transferegov, especialmente para transferências especiais.
+4. Fontes complementares para cruzamentos: IBGE, Siconfi e TSE.
+5. Fontes documentais e metodológicas: Câmara dos Deputados, Ipea e TCU.
+
+Não é necessário integrar todas as fontes ao mesmo tempo. A seleção deve depender da pergunta de pesquisa e da existência de identificadores compatíveis.
+
+### Pendências para encerrar o mapeamento
+
+1. No painel público do SIOP, filtrar o exercício 2015 e o autor Acelino Popó; agrupar por número da emenda, ação orçamentária e localizador; verificar se a emenda 20 aparece associada à ação 5450 e a Muritiba-BA.
+2. Examinar os 17 documentos relacionados à emenda 201527350020 no Portal e identificar os números dos documentos de despesa.
+3. Consultar o Siga Brasil para conferir o pagamento da emenda, especialmente a métrica "Pago (inclui RP)" e o município/UF do favorecido.
+4. Examinar o dicionário do arquivo do Tesouro Transparente e o modelo de dados do Transferegov.
+5. Registrar as chaves de integração que forem efetivamente confirmadas, sem presumir correspondência apenas por nome, valor ou localidade.
+
+### Síntese do levantamento
+
+O levantamento identificou fontes administrativas e institucionais capazes de descrever diferentes etapas do ciclo das emendas parlamentares: elaboração e classificação orçamentária, identificação da emenda e autoria, execução da despesa, transferência dos recursos, identificação dos favorecidos e contextualização dos municípios.
+
+O Portal da Transparência e o SIOP foram efetivamente explorados. O SIOP forneceu uma extração de itens orçamentários RP 6 de 2015 e um painel de agregações por autor, região, UF e partido. O Portal forneceu um caso individual de 2015, a emenda 201527350020, que poderá ser utilizada como observação de teste.
+
+A documentação do SIOP revelou que a extração de itens orçamentários por SPARQL e o detalhamento individual por emenda pertencem a estruturas distintas. O número da emenda pode ser consultado por meio do painel específico e de métricas da origem EMENDAS no BI, enquanto a execução financeira por emenda RP 6 pode ser detalhada com métricas de origem SIAFI.
+
+O mapeamento das fontes está suficientemente desenvolvido para apresentar uma visão comparativa ao orientador. A etapa de integração ainda não está concluída: depende da confirmação da correspondência entre emenda, item orçamentário, documentos de despesa e pagamentos. As fontes complementares foram identificadas, mas nem todas tiveram seus dicionários e arquivos examinados.
