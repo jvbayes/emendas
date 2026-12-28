@@ -733,3 +733,91 @@ O informativo metodológico do Siga Brasil sobre o Painel Favorecido Pagamento e
 Portanto, o Siga Brasil é uma fonte de validação relevante, mas suas associações entre pagamento, favorecido e empenho também devem ser avaliadas considerando as regras e limitações documentadas.
 
 Situação: fonte identificada e procedimento oficial documentado; consulta da emenda 0020/2015 e seus favorecidos ainda pendente.
+
+
+### Consolidação do caso de teste: identificação confirmada em documento oficial
+
+A consulta ao painel interativo do Siga Brasil não pôde ser concluída automaticamente nesta etapa. Em substituição, foram localizados dois documentos oficiais que permitem validar a identificação orçamentária da emenda e parte da execução do instrumento associado.
+
+#### Relatório setorial da CMO — emendas individuais por autor
+
+Fonte: Câmara dos Deputados / Comissão Mista de Planos, Orçamentos Públicos e Fiscalização:
+https://www.camara.leg.br/internet/comissao/index/mista/orca/orcamento/or2015/rel_setor/setor04/RELATORIO_SETORIAL_04.PDF
+
+O relatório setorial da proposta orçamentária de 2015 lista, sob o autor Acelino Popó (PRB), a emenda 27350020 com os seguintes campos:
+
+| Campo | Informação no relatório |
+|---|---|
+| Emenda | 27350020 |
+| Autor | Acelino Popó - PRB |
+| Unidade orçamentária | 51101 - Ministério do Esporte |
+| Funcional programática | 27.812.2035.5450.2195 |
+| Localizador | No Município de Muritiba - BA |
+| GND | 4 - Investimentos |
+| Modalidade de aplicação | 40 - Municípios |
+| Resultado primário | 6 |
+| Valor aprovado | R$ 500.000,00 |
+| Parecer | Pela aprovação |
+
+A identificação corresponde ao código do Portal da Transparência `201527350020`: exercício 2015 + código do autor 2735 + sequencial da emenda 0020.
+
+Esse documento confirma diretamente a identidade da emenda e a programação orçamentária aprovada. É uma evidência documental mais forte do que uma correspondência baseada somente em nome, município ou valor.
+
+#### Diário Oficial da União — contrato de repasse e empenho
+
+Fonte: Diário Oficial da União, Seção 3, edição de 7 de dezembro de 2015:
+https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2015/dou3_2015_12_07.pdf#page=88
+
+O extrato publicado registra:
+- Convenente: Município de Muritiba - BA, CNPJ 13.828.504/0001-46;
+- Contrato de Repasse: 1025443-39/2015/ME/CAIXA;
+- Objeto: construção do Estádio de Futebol do Distrito de São José do Itaporã, em Muritiba/BA, primeira etapa;
+- Valor de recursos da União: R$ 487.500,00;
+- Unidade Gestora: 180006;
+- Programa de Trabalho: 27812203554502195;
+- Nota de empenho: 2015NE800349, de 11/11/2015;
+- Contrapartida municipal: R$ 7.500,00;
+- Data indicada no extrato: 02/12/2015.
+
+A classificação do Programa de Trabalho no DOU coincide com a classificação funcional-programática da emenda 27350020 no relatório setorial e com a classificação da extração SPARQL do SIOP.
+
+#### Comparação entre Portal, documento legislativo, DOU e SIOP
+
+| Informação | Portal da Transparência | Relatório CMO | DOU | SIOP |
+|---|---|---|---|---|
+| Código/identificação | 201527350020 | 27350020 | Não informa o código da emenda; informa PT e NE | URI dos itens de despesa |
+| Autor | Acelino Popó | Acelino Popó | Não indicado no extrato | Não aparece na extração |
+| Município | Muritiba - BA | Muritiba - BA | Município de Muritiba - BA | Subtítulo 2195 - Muritiba - BA |
+| Função/subfunção | 27/812 | 27/812 | Programa de Trabalho 27.812 | 27/812 |
+| Programa | 2035 | 2035 | 2035 | 2035 |
+| Ação | 5450 | 5450 | 5450 | 5450 |
+| Localizador | Muritiba - BA | 2195 | 2195 | 2195 |
+| Valor | R$ 500.000,00 empenhados | R$ 500.000,00 aprovados | R$ 487.500,00 de recursos da União no contrato de repasse | R$ 500.000,00 empenhados somando os dois itens positivos |
+
+A consulta SPARQL havia retornado quatro itens compatíveis com a classificação e a localidade. Dois apresentaram valores empenhados positivos: R$ 487.500,00 na modalidade 40 (transferências a municípios) e R$ 12.500,00 na modalidade 90 (aplicações diretas). Os outros dois itens retornaram valores zerados.
+
+A soma dos valores empenhados positivos na consulta do SIOP é R$ 500.000,00, coincidente com o valor empenhado da emenda no Portal e com o valor aprovado no relatório da CMO.
+
+O DOU documenta especificamente o instrumento de repasse de R$ 487.500,00 ao Município de Muritiba. A associação dos R$ 12.500,00 do item de modalidade 90 ao pagamento registrado em favor da Caixa Econômica Federal é compatível com os dados apresentados em fontes secundárias que reproduzem registros do Portal, mas a ligação entre esse item individual do SIOP e o favorecido ainda precisa ser validada diretamente pelos documentos de despesa/SIAFI.
+
+#### Interpretação metodológica
+
+A identidade da emenda 201527350020 e sua ligação com a programação orçamentária do SIOP estão confirmadas por documento oficial da CMO, com coincidência de código sequencial, autor, unidade orçamentária, função, subfunção, programa, ação, localizador, RP e valor aprovado.
+
+O DOU confirma adicionalmente o contrato de repasse, o município convenente, o objeto e a nota de empenho 2015NE800349, vinculados à programação 27812203554502195.
+
+Assim, a integração entre Portal, documento legislativo e SIOP está confirmada para a identificação da programação e a correspondência do valor empenhado. Ainda não se deve afirmar que a consulta Siga Brasil foi validada, pois o painel interativo não foi extraído nesta etapa. Também não se deve considerar encerrada a identificação dos favorecidos dos dois componentes do valor total sem conferir os documentos de execução e pagamento.
+
+### Situação atualizada do cruzamento
+
+- Identidade da emenda Portal 201527350020 ↔ emenda orçamentária 27350020: confirmada pelo relatório oficial da CMO.
+- Correspondência de função, subfunção, programa, ação e localizador: confirmada pelo relatório da CMO, pelo DOU e pelos itens retornados no SIOP.
+- Valor aprovado de R$ 500.000,00: confirmado pelo relatório da CMO.
+- Soma dos empenhos dos itens positivos do SIOP: R$ 500.000,00.
+- Contrato de repasse de R$ 487.500,00 para Muritiba: confirmado pelo extrato do DOU.
+- Nota de empenho do contrato: 2015NE800349, de 11/11/2015, informada no DOU.
+- Pagamento total de R$ 500.000,00 incluindo restos a pagar: informado pelo Portal da Transparência.
+- Consulta interativa do Siga Brasil e extração de favorecidos por número/ano da emenda: ainda não realizada.
+- Associação específica do item SIOP de R$ 12.500,00 à Caixa: ainda depende de validação pelo documento de pagamento.
+
+O caso de teste demonstrou que bases orçamentárias e documentos oficiais podem ser relacionados usando o código de emenda e a programação funcional, mas também mostrou a necessidade de manter distintas as unidades de observação: emenda parlamentar, programação orçamentária, item de despesa, nota de empenho, contrato de repasse e pagamento/favorecido.
