@@ -662,3 +662,41 @@ O manual público do painel de emendas individuais informa que os resultados pod
 Situação atual: consulta específica criada, mas ainda não executada no endpoint SPARQL. Portanto, não há resultado confirmado sobre a existência de itens de despesa com a combinação de função, subfunção, programa, ação e localizador da emenda 201527350020.
 
 A próxima verificação é executar a consulta e, em paralelo, consultar o painel público do SIOP com ano 2015, autor Acelino Popó e agrupamentos por número da emenda, ação e localizador. Se o painel retornar a emenda número 20 com ação 5450 e localizador correspondente a Muritiba, teremos uma evidência de correspondência entre os dados agregados do painel e o registro do Portal. A confirmação da execução financeira deve ser feita em fonte que disponibilize os valores por emenda, como o cubo de emendas/SIAFI ou o Siga Brasil.
+
+
+### Resultado do teste de correspondência: emenda 201527350020
+
+Foi executada a consulta SPARQL registrada em `scripts/consulta_siop_teste_emenda_201527350020.rq`, utilizando os critérios de RP 6, função 27, subfunção 812, programa 2035, ação 5450 e localizador contendo "Muritiba".
+
+A consulta retornou quatro itens de despesa:
+
+| Item do SIOP | Órgão | UO | Modalidade de aplicação | Valor empenhado | Valor liquidado | Valor pago |
+|---|---|---|---|---:|---:|---:|
+| 210047 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 40 - Transferências a Municípios | R$ 487.500,00 | R$ 0,00 | R$ 0,00 |
+| 297287 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 90 - Aplicações Diretas | R$ 12.500,00 | R$ 0,00 | R$ 0,00 |
+| 370318 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 90 - Aplicações Diretas | R$ 0,00 | R$ 0,00 | R$ 0,00 |
+| 385917 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 40 - Transferências a Municípios | R$ 0,00 | R$ 0,00 | R$ 0,00 |
+| **Total** | | | | **R$ 500.000,00** | **R$ 0,00** | **R$ 0,00** |
+
+Os quatro itens retornaram a mesma classificação funcional e programática:
+- Função 27 - Desporto e Lazer;
+- Subfunção 812 - Desporto Comunitário;
+- Programa 2035;
+- Ação 5450;
+- Subtítulo 2195 - No Município de Muritiba - BA.
+
+A soma dos valores empenhados nos quatro itens é R$ 500.000,00, igual ao valor empenhado informado para a emenda 201527350020 no Portal da Transparência. Os dois itens com valores positivos correspondem a R$ 487.500,00 na modalidade 40 (transferências a municípios) e R$ 12.500,00 na modalidade 90 (aplicações diretas).
+
+Foi observada uma diferença na descrição textual do programa: o Portal apresenta "Esporte, Cidadania e Desenvolvimento", enquanto o SIOP apresenta "Esporte e Grandes Eventos Esportivos". O código do programa é 2035 em ambas as fontes. Para a comparação, deve-se preservar o código e registrar a descrição conforme cada base, sem assumir que os rótulos textuais são idênticos.
+
+Interpretação do teste: a coincidência simultânea de exercício, RP, função, subfunção, código do programa, ação, localizador e valor empenhado constitui evidência forte de correspondência entre os registros do SIOP e a emenda examinada no Portal da Transparência.
+
+Limitação: a consulta ainda não retornou o código individual da emenda nem o número do PTRES. Assim, a correspondência é altamente consistente, mas ainda não constitui uma confirmação por identificador único. É necessário validar o número da emenda 20 ou o PTRES em uma consulta do painel/BI do SIOP ou em registros de execução do SIAFI.
+
+### Próxima verificação documental
+
+A página da emenda no Portal da Transparência informa 17 documentos relacionados e um convênio ou acordo relacionado. O próximo passo é consultar os documentos de despesa para obter os números de empenho e demais identificadores e verificar se os valores e favorecidos são compatíveis com os itens encontrados no SIOP.
+
+Também deve ser consultado o painel ou BI do SIOP com a origem EMENDAS e a métrica "Emenda Aprovada (Dotação Atual)" para verificar a emenda 201527350020 pelo número 20. Para execução, as métricas de origem SIAFI, como Empenhado, Empenhado Liquidado e Pago, devem ser selecionadas com o detalhamento por número da emenda. As métricas financeiras gerais de origem SIOP não são detalhadas por número individual de emenda.
+
+Situação atual do cruzamento: correspondência por classificação orçamentária, localizador e valor empenhado encontrada; validação por código individual da emenda/PTRES e por documento de execução pendente.
