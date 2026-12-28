@@ -992,3 +992,45 @@ A lista contém 17 documentos, mas esta transcrição cobre apenas os dez regist
 5. Reconciliar os documentos com o total de R$ 500.000,00 em restos a pagar pagos informado no resumo da emenda.
 
 Situação: primeira página dos documentos transcrita; os sete registros restantes e o convênio ainda não foram examinados.
+
+
+### Detalhamento dos documentos relacionados à emenda 201527350020 — página 2 de 2
+
+Foi consultada a segunda página da lista "Documentos relacionados (17)" no Portal da Transparência. Foram observados os sete registros abaixo.
+
+| Data | Fase | Documento | Favorecido | Valor |
+|---|---|---|---|---:|
+| 11/12/2017 | Liquidação | 2017NL000064 | Não informado | R$ 0,00 |
+| 02/01/2019 | Pagamento | 2019OB800015 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 146.250,00 |
+| 02/05/2019 | Pagamento | 2019OB801043 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 4.875,00 |
+| 05/06/2019 | Pagamento | 2019OB801341 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 92.625,00 |
+| 29/07/2019 | Pagamento | 2019OB800243 | Caixa Econômica Federal - CNPJ 00.360.305/0001-04 | R$ 249.433,67 |
+| 29/07/2019 | Pagamento | 2019DF800210 | Caixa Econômica Federal - CNPJ 00.360.305/0001-04 | R$ 18.918,85 |
+| 29/07/2019 | Liquidação | 2019NS000994 | Caixa Econômica Federal - CNPJ 00.360.305/0001-04 | R$ 0,00 |
+
+#### Somas meramente descritivas dos registros de pagamento exibidos
+
+Os três registros de pagamento em favor do Município de Muritiba em 2019 somam R$ 243.750,00.
+
+Os dois registros de pagamento em favor da Caixa Econômica Federal em 2019 somam R$ 268.352,52.
+
+A soma nominal dos cinco documentos classificados como "Pagamento" nesta segunda página é R$ 512.102,52. Esse valor não deve ser interpretado automaticamente como o total líquido pago da emenda: é necessário abrir os documentos, verificar a natureza de cada tipo documental e conferir eventuais cancelamentos, reversões, retenções ou vínculos com empenhos específicos.
+
+A lista da primeira página também contém três documentos de pagamento de 2017, sendo um lançamento positivo de R$ 243.750,00, um negativo de R$ 243.750,00 e outro positivo de R$ 243.750,00. A existência do documento negativo reforça a necessidade de consultar o conteúdo e a situação de cada documento antes de calcular pagamentos líquidos.
+
+Portanto, a informação resumida do Portal de R$ 500.000,00 em restos a pagar pagos não foi reconciliada apenas pela soma dos documentos exibidos nas duas páginas. A divergência deve permanecer como questão de validação documental, e não ser tratada como erro, duplicidade ou pagamento adicional sem examinar o SIAFI e os documentos originais.
+
+#### Observação sobre os códigos documentais
+
+Os registros com prefixos OB, NS, NL e DF são documentos de tipos diferentes. Em particular, OB é Ordem Bancária; documentos de arrecadação/retencão podem aparecer associados ao processo de pagamento sem representar transferência direta ao convenente. A classificação exata do registro `2019DF800210` deve ser verificada no detalhamento ou no documento SIAFI antes de somá-lo como valor transferido ao favorecido.
+
+A distinção é metodologicamente importante: a fase "Pagamento" exibida na tabela do Portal não deve levar a presumir que todos os tipos de documento representam uma transferência bancária líquida ao mesmo destinatário. O Tesouro Nacional explica que a Ordem Bancária é o instrumento de transferência de recursos financeiros no SIAFI e que existem diferentes espécies de OB e documentos associados ao processo de pagamento.
+
+### Situação da documentação da emenda de teste após a página 2
+
+- Os 17 registros da lista de documentos foram transcritos entre as páginas 1 e 2.
+- Foram identificados os dois empenhos originais de 2015, que somam R$ 500.000,00.
+- Foram identificados documentos de liquidação e pagamento de 2017 e 2019.
+- Os pagamentos e documentos de arrecadação/retencão ainda precisam ser reconciliados com o resumo de R$ 500.000,00 em restos a pagar pagos.
+- A identificação e abertura do convênio/acordo relacionado ainda estão pendentes.
+- A próxima etapa é abrir o convênio e, se disponível, consultar o detalhamento individual dos documentos 2015NE800752, 2015NE800349, 2017OB801496, 2019OB800243 e 2019DF800210.
