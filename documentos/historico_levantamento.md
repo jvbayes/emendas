@@ -676,7 +676,7 @@ A consulta retornou quatro itens de despesa:
 | 297287 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 90 - Aplicações Diretas | R$ 12.500,00 | R$ 0,00 | R$ 0,00 |
 | 370318 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 90 - Aplicações Diretas | R$ 0,00 | R$ 0,00 | R$ 0,00 |
 | 385917 | 51000 - Ministério do Esporte | 51101 - Ministério do Esporte | 40 - Transferências a Municípios | R$ 0,00 | R$ 0,00 | R$ 0,00 |
-| **Total** | | | | **R$ 500.000,00** | **R$ 0,00** | **R$ 0,00** |
+| Total | | | | R$ 500.000,00 | R$ 0,00 | R$ 0,00 |
 
 Os quatro itens retornaram a mesma classificação funcional e programática:
 - Função 27 - Desporto e Lazer;
