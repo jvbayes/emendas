@@ -1,0 +1,87 @@
+PREFIX loa: <http://vocab.e.gov.br/2013/09/loa#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Teste de correspondencia entre a emenda 201527350020 do Portal
+# e itens de despesa RP 6 no grafo orcamentario do SIOP de 2015.
+# Criterios conhecidos no Portal:
+# Funcao 27; Subfuncao 812; Programa 2035; Acao 5450;
+# localidade: Muritiba - BA.
+#
+# Esta consulta localiza itens compativeis por classificacao e localizador.
+# Ela NAO prova, sozinha, que os itens pertencem a essa emenda.
+
+SELECT DISTINCT
+  ?item
+  ?codOrgao ?descOrgao
+  ?codUO ?descUO
+  ?codFuncao ?descFuncao
+  ?codSubfuncao ?descSubfuncao
+  ?codPrograma ?descPrograma
+  ?codAcao ?descAcao
+  ?codSubtitulo ?descSubtitulo
+  ?codModalidadeAplicacao ?descModalidadeAplicacao
+  ?codGND ?descGND
+  ?valorEmpenhado
+  ?valorLiquidado
+  ?valorPago
+WHERE {
+  GRAPH <http://orcamento.dados.gov.br/2015/> {
+    ?item a loa:ItemDespesa .
+
+    ?item loa:temResultadoPrimario ?rp .
+    ?rp loa:codigo "6" .
+
+    ?item loa:temFuncao ?funcao .
+    ?funcao loa:codigo "27" .
+    OPTIONAL { ?funcao rdfs:label ?descFuncao . }
+    OPTIONAL { ?funcao loa:codigo ?codFuncao . }
+
+    ?item loa:temSubfuncao ?subfuncao .
+    ?subfuncao loa:codigo "812" .
+    OPTIONAL { ?subfuncao rdfs:label ?descSubfuncao . }
+    OPTIONAL { ?subfuncao loa:codigo ?codSubfuncao . }
+
+    ?item loa:temPrograma ?programa .
+    ?programa loa:codigo "2035" .
+    OPTIONAL { ?programa rdfs:label ?descPrograma . }
+    OPTIONAL { ?programa loa:codigo ?codPrograma . }
+
+    ?item loa:temAcao ?acao .
+    ?acao loa:codigo "5450" .
+    OPTIONAL { ?acao rdfs:label ?descAcao . }
+    OPTIONAL { ?acao loa:codigo ?codAcao . }
+
+    ?item loa:temSubtitulo ?subtitulo .
+    ?subtitulo rdfs:label ?descSubtitulo .
+    FILTER(CONTAINS(LCASE(STR(?descSubtitulo)), "muritiba"))
+    OPTIONAL { ?subtitulo loa:codigo ?codSubtitulo . }
+
+    OPTIONAL {
+      ?item loa:temUnidadeOrcamentaria ?UO .
+      OPTIONAL { ?UO loa:codigo ?codUO . }
+      OPTIONAL { ?UO rdfs:label ?descUO . }
+      OPTIONAL {
+        ?UO loa:temOrgao ?orgao .
+        OPTIONAL { ?orgao loa:codigo ?codOrgao . }
+        OPTIONAL { ?orgao rdfs:label ?descOrgao . }
+      }
+    }
+
+    OPTIONAL {
+      ?item loa:temModalidadeAplicacao ?modalidade .
+      OPTIONAL { ?modalidade loa:codigo ?codModalidadeAplicacao . }
+      OPTIONAL { ?modalidade rdfs:label ?descModalidadeAplicacao . }
+    }
+
+    OPTIONAL {
+      ?item loa:temGND ?gnd .
+      OPTIONAL { ?gnd loa:codigo ?codGND . }
+      OPTIONAL { ?gnd rdfs:label ?descGND . }
+    }
+
+    OPTIONAL { ?item loa:valorEmpenhado ?valorEmpenhado . }
+    OPTIONAL { ?item loa:valorLiquidado ?valorLiquidado . }
+    OPTIONAL { ?item loa:valorPago ?valorPago . }
+  }
+}
+ORDER BY ?item
