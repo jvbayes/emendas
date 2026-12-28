@@ -4,7 +4,7 @@
 
 Este documento sintetiza o mapeamento de fontes públicas realizado até aqui para o projeto sobre emendas parlamentares. O objetivo desta etapa foi identificar quais bases existem, que informações oferecem, quais unidades de observação utilizam, quais identificadores podem permitir cruzamentos e quais limitações precisam ser consideradas.
 
-**O projeto ainda está em fase exploratória.** A pergunta de pesquisa, o recorte territorial e temporal, as hipóteses e o método não estão fechados. A definição desses elementos deve ocorrer após a avaliação do orientador.
+O projeto ainda está em fase exploratória. A pergunta de pesquisa, o recorte territorial e temporal, as hipóteses e o método não estão fechados. A definição desses elementos deve ocorrer após a avaliação do orientador.
 
 O registro detalhado de todas as consultas e observações foi preservado em [historico_levantamento.md](historico_levantamento.md). O teste com uma emenda específica está organizado separadamente em [caso_teste_emenda_201527350020.md](caso_teste_emenda_201527350020.md).
 
@@ -12,7 +12,7 @@ O registro detalhado de todas as consultas e observações foi preservado em [hi
 
 ### 2.1. Portal da Transparência
 
-**Acesso:** [Painel de emendas](https://portaldatransparencia.gov.br/emendas) · [Dicionário de dados](https://portaldatransparencia.gov.br/dicionario-de-dados-emendas-parlamentares)
+Acesso: [Painel de emendas](https://portaldatransparencia.gov.br/emendas) · [Dicionário de dados](https://portaldatransparencia.gov.br/dicionario-de-dados-emendas-parlamentares)
 
 O Portal permite consultar informações em três perspectivas principais:
 
@@ -24,7 +24,7 @@ O Portal permite consultar informações em três perspectivas principais:
 
 O Portal apresenta registros identificáveis de emendas a partir de 2014. Uma mesma emenda pode estar associada a mais de um favorecido, documento ou município. Portanto, a escolha da unidade de observação precisa ser feita de acordo com a pergunta de pesquisa.
 
-**Recursos adicionais identificados:**
+Recursos adicionais identificados:
 - [Download de dados](https://portaldatransparencia.gov.br/download-de-dados)
 - [Download de emendas parlamentares](https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares)
 - [Download de documentos de emendas](https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos)
@@ -34,28 +34,28 @@ Foram identificados recursos de API para emendas, documentos, favorecidos, conv�
 
 ### 2.2. SIOP — Sistema Integrado de Planejamento e Orçamento
 
-**Acesso:** [Dados abertos do orçamento](https://orcamento.dados.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos) · [Dados abertos de emendas](https://orcamento.dados.gov.br/siopdoc/doku.php/acesso_publico:emendas_parlamentares_dados_abertos) · [Painel de emendas individuais](https://orcamento.dados.gov.br/siopdoc/doku.php/acesso_publico:emendas_individuais) · [Editor SPARQL](https://www1.siop.planejamento.gov.br/sparql/)
+Acesso: [Dados abertos do orçamento](https://orcamento.dados.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos) · [Dados abertos de emendas](https://orcamento.dados.gov.br/siopdoc/doku.php/acesso_publico:emendas_parlamentares_dados_abertos) · [Painel de emendas individuais](https://orcamento.dados.gov.br/siopdoc/doku.php/acesso_publico:emendas_individuais) · [Editor SPARQL](https://www1.siop.planejamento.gov.br/sparql/)
 
 O SIOP disponibiliza dados orçamentários em RDF, consultáveis por SPARQL, além de painéis com informações agregadas e detalhadas do orçamento e das emendas. O levantamento identificou dados de RP 6 (emendas individuais) a partir de 2014 e de RP 7 (emendas de bancada estadual) a partir de 2017.
 
-**Extração já realizada:** foi feita uma consulta exploratória para 2015 e exportado o arquivo [siop_rp6_2015.csv](../dados/brutos/siop_rp6_2015.csv). A consulta geral identificou 402.756 itens de despesa no grafo de 2015, dos quais 23.991 estavam classificados como RP 6. Esses 23.991 registros são **itens de despesa orçamentária**, não 23.991 emendas distintas.
+Extração já realizada: foi feita uma consulta exploratória para 2015 e exportado o arquivo [siop_rp6_2015.csv](../dados/brutos/siop_rp6_2015.csv). A consulta geral identificou 402.756 itens de despesa no grafo de 2015, dos quais 23.991 estavam classificados como RP 6. Esses 23.991 registros são itens de despesa orçamentária, não 23.991 emendas distintas.
 
 O arquivo contém identificadores dos itens e classificações orçamentárias, como órgão, unidade orçamentária, função, subfunção, programa, ação, localizador, modalidade de aplicação, GND, resultado primário e valores de orçamento e execução. O identificador URI é próprio do item de despesa e não deve ser tratado como código individual da emenda.
 
-**Distinção importante entre consultas e métricas do SIOP:**
-- A origem **EMENDAS/SIOP**, com a métrica de emenda aprovada/dotação atual, permite examinar a dimensão orçamentária por número de emenda.
-- A origem **SIAFI** é relevante para examinar a execução financeira, incluindo valores empenhados, liquidados e pagos.
+Distinção importante entre consultas e métricas do SIOP:
+- A origem EMENDAS/SIOP, com a métrica de emenda aprovada/dotação atual, permite examinar a dimensão orçamentária por número de emenda.
+- A origem SIAFI é relevante para examinar a execução financeira, incluindo valores empenhados, liquidados e pagos.
 - Os dados RDF extraídos neste projeto são registros de itens orçamentários. Não devem ser confundidos com uma extração individualizada de emendas.
 
 O painel de 2015 também foi explorado com filtro RP 6. Foram observados valores agregados por tipo de autor, região, UF e partido. Para o Piauí, o painel apresentou R$ 212.219.800,00 no recorte consultado. Esses resultados são agregados e não equivalem a uma lista municipal de emendas.
 
 ### 2.3. Siga Brasil — Senado Federal
 
-**Acesso:** [Painel Siga Brasil — Emendas](https://www9qs.senado.leg.br/extensions/Siga_Brasil_Emendas/Siga_Brasil_Emendas.html) · [Tutorial sobre pagamentos de emendas](https://www12.senado.leg.br/noticias/materias/2025/12/01/como-monitorar-os-pagamentos-das-emendas-parlamentares)
+Acesso: [Painel Siga Brasil — Emendas](https://www9qs.senado.leg.br/extensions/Siga_Brasil_Emendas/Siga_Brasil_Emendas.html) · [Tutorial sobre pagamentos de emendas](https://www12.senado.leg.br/noticias/materias/2025/12/01/como-monitorar-os-pagamentos-das-emendas-parlamentares)
 
 O painel permite consultar valores pagos, inclusive restos a pagar, e informações sobre favorecidos. Foi identificado como fonte potencial para validar a execução financeira e relacionar pagamentos a emendas. O procedimento de associação entre pagamento, empenho, PTRES e favorecido possui regras próprias e possíveis exceções.
 
-**Situação:** documentação e forma de consulta examinadas; a consulta individual do caso de teste ainda não foi concluída.
+Situação: documentação e forma de consulta examinadas; a consulta individual do caso de teste ainda não foi concluída.
 
 ## 3. Fontes complementares identificadas
 
