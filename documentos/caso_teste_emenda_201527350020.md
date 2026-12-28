@@ -154,4 +154,3 @@ Pendências e limites:
 - [Levantamento consolidado das bases](levantamento_bases.md)
 - [Registro integral das consultas](historico_levantamento.md)
 
-Síntese: o teste documenta uma correspondência consistente entre Portal, CMO, SIOP e DOU para a identificação da emenda e de parte de sua execução. A conciliação financeira de todos os documentos permanece incompleta.

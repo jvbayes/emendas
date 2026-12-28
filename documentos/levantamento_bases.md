@@ -101,23 +101,3 @@ O caso de teste organizado em [documento próprio](caso_teste_emenda_20152735002
 | Construção de base integrada | Pendente |
 | Conciliação completa dos documentos de pagamento do caso de teste | Pendente |
 | Definição da pergunta, recorte e estratégia de análise | Em aberto para avaliação do orientador |
-
-## 6. Pontos que dependem de orientação
-
-O levantamento foi organizado para permitir que o orientador avalie a viabilidade das fontes e indique a direção da pesquisa. Permanecem em aberto, entre outros pontos:
-
-- Qual problema e pergunta de pesquisa devem orientar o trabalho.
-- Qual será o universo territorial: nacional, estadual ou outro recorte.
-- Qual período é adequado à disponibilidade e comparabilidade das fontes.
-- Quais tipos de emendas devem ser contemplados.
-- Qual unidade de observação deve ser utilizada.
-- Quais bases são realmente necessárias para responder à pergunta escolhida.
-- Quais variáveis e procedimentos de análise são compatíveis com os dados e com o estágio do projeto.
-
-Nenhuma dessas decisões é apresentada aqui como definida.
-
-## 7. Síntese
-
-O trabalho já identificou fontes para observar a identificação das emendas, a programação orçamentária, a execução financeira, os favorecidos e características dos entes subnacionais. Também foi feita uma primeira extração do SIOP e um teste de correspondência documental entre diferentes sistemas.
-
-O principal resultado desta etapa é o mapeamento das fontes, de suas unidades de observação, dos identificadores disponíveis e de suas limitações. A seleção da pergunta de pesquisa e o aprofundamento das bases devem ocorrer após a avaliação do orientador.
