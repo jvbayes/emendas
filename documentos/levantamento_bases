@@ -408,7 +408,7 @@ http://www.camara.gov.br/internet/comissao/index/mista/orca/orcamento/OR2015/eme
 
 A documentação do SIOP distingue três origens de informação no Cubo de Execução Orçamentária do BI: SIAFI, SIOP e EMENDAS. Cada origem possui nível de detalhamento e métricas próprias.
 
-Para consultas individualizadas por número de emenda, a documentação indica a métrica "Emenda Aprovada (Dotação Atual", da origem EMENDAS/SIOP. Para acompanhar a execução financeira por emenda RP 6 ou RP 7, podem ser utilizadas métricas de origem SIAFI, como autorizado, empenhado, empenhado liquidado e pago.
+Para consultas individualizadas por número de emenda, a documentação indica a métrica "Emenda Aprovada (Dotação Atual)", da origem EMENDAS/SIOP. Para acompanhar a execução financeira por emenda RP 6 ou RP 7, podem ser utilizadas métricas de origem SIAFI, como autorizado, empenhado, empenhado liquidado e pago.
 
 Isso explica uma limitação da extração SPARQL já realizada: o arquivo siop_rp6_2015.csv contém itens de despesa e suas classificações, mas não apresenta diretamente o código da emenda ou o parlamentar. O detalhamento por número de emenda deve ser procurado no painel de emendas ou no cubo/BI apropriado, e não presumido a partir do identificador URI do item.
 
