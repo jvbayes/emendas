@@ -84,20 +84,3 @@ O levantamento identificou um conjunto de informações complementares, mas aind
 | Tesouro Transparente | Ordem bancária/repasse | OB, CNPJ, favorecido, ente e período | Cobertura restrita aos repasses contemplados pelo conjunto de dados |
 
 O caso de teste organizado em [documento próprio](caso_teste_emenda_201527350020.md) mostrou que é possível relacionar registros usando código/número de emenda, autor, funcional-programática, localizador, modalidade de aplicação, valores e documentos oficiais. Essa correspondência, contudo, não resolveu toda a conciliação dos pagamentos.
-
-## 5. Estado consolidado do levantamento
-
-| Atividade | Situação |
-|---|---|
-| Identificação das principais fontes administrativas | Realizada em nível exploratório |
-| Mapeamento das consultas por emenda, favorecido e documento no Portal | Realizado |
-| Consulta SPARQL do SIOP para RP 6 de 2015 | Realizada |
-| Exportação do CSV RP 6 de 2015 | Realizada |
-| Exploração do painel agregado do SIOP para 2015 | Realizada |
-| Identificação de fontes de pagamento e transferência | Realizada em nível documental |
-| Identificação de fontes municipais, fiscais e eleitorais | Realizada em nível preliminar |
-| Teste de correspondência de uma emenda entre fontes | Realizado parcialmente, com identificação documental consistente |
-| Extração sistemática das demais bases | Pendente |
-| Construção de base integrada | Pendente |
-| Conciliação completa dos documentos de pagamento do caso de teste | Pendente |
-| Definição da pergunta, recorte e estratégia de análise | Em aberto para avaliação do orientador |
