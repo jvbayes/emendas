@@ -700,3 +700,35 @@ A página da emenda no Portal da Transparência informa 17 documentos relacionad
 Também deve ser consultado o painel ou BI do SIOP com a origem EMENDAS e a métrica "Emenda Aprovada (Dotação Atual)" para verificar a emenda 201527350020 pelo número 20. Para execução, as métricas de origem SIAFI, como Empenhado, Empenhado Liquidado e Pago, devem ser selecionadas com o detalhamento por número da emenda. As métricas financeiras gerais de origem SIOP não são detalhadas por número individual de emenda.
 
 Situação atual do cruzamento: correspondência por classificação orçamentária, localizador e valor empenhado encontrada; validação por código individual da emenda/PTRES e por documento de execução pendente.
+
+
+### Verificação complementar no Siga Brasil — execução e favorecidos
+
+Fonte institucional:
+https://www12.senado.leg.br/orcamento/sigabrasil
+
+Orientação oficial para consulta de pagamentos:
+https://www12.senado.leg.br/noticias/materias/2025/12/01/como-monitorar-os-pagamentos-das-emendas-parlamentares
+
+O Senado orienta utilizar o Painel Emendas, na seção Fiscalização, para acompanhar a execução das emendas. O procedimento divulgado é:
+1. Selecionar o ano na caixa "Emenda (ano)".
+2. Pesquisar o parlamentar na caixa "Emendas por autor".
+3. Consultar a coluna "Pago (inclui RP)", que representa o valor efetivamente desembolsado, incluindo restos a pagar.
+4. Identificar a emenda pela coluna "Emenda (Número/Ano)".
+5. Na caixa "Favorecido do pagamento", pesquisar a mesma emenda e consultar a coluna "Favorecido do Pagamento - Município/UF".
+
+Aplicação ao caso de teste:
+- Exercício: 2015.
+- Autor: Acelino Popó.
+- Emenda: 0020/2015 (código do Portal: 201527350020).
+- Valor empenhado registrado no Portal: R$ 500.000,00.
+- Valor pago no exercício apresentado pelo Portal: R$ 0,00.
+- Restos a pagar pagos registrados pelo Portal: R$ 500.000,00.
+
+A consulta ao Siga Brasil deve verificar se "Pago (inclui RP)" apresenta R$ 500.000,00 e identificar os favorecidos e respectivos valores. A informação é necessária para conferir a decomposição observada nos itens do SIOP: R$ 487.500,00 na modalidade 40 - Transferências a Municípios e R$ 12.500,00 na modalidade 90 - Aplicações Diretas.
+
+O informativo metodológico do Siga Brasil sobre o Painel Favorecido Pagamento explica que o sistema procura vincular o favorecido da ordem bancária ao empenho e ao PTRES. O documento informa médias de efetividade de aproximadamente 99,6% na ligação entre favorecido e empenho e 99,8% na ligação entre favorecido e classificações orçamentárias, para 2015 a 2022. O próprio informativo ressalva que há casos em que a associação não é viável e que valores originados em diferentes registros do SIAFI podem divergir.
+
+Portanto, o Siga Brasil é uma fonte de validação relevante, mas suas associações entre pagamento, favorecido e empenho também devem ser avaliadas considerando as regras e limitações documentadas.
+
+Situação: fonte identificada e procedimento oficial documentado; consulta da emenda 0020/2015 e seus favorecidos ainda pendente.
