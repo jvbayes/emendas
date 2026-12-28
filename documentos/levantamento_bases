@@ -821,3 +821,127 @@ Assim, a integração entre Portal, documento legislativo e SIOP está confirmad
 - Associação específica do item SIOP de R$ 12.500,00 à Caixa: ainda depende de validação pelo documento de pagamento.
 
 O caso de teste demonstrou que bases orçamentárias e documentos oficiais podem ser relacionados usando o código de emenda e a programação funcional, mas também mostrou a necessidade de manter distintas as unidades de observação: emenda parlamentar, programação orçamentária, item de despesa, nota de empenho, contrato de repasse e pagamento/favorecido.
+
+
+## Fechamento do mapeamento: escopo, variáveis e uso de cada fonte
+
+Esta seção consolida o levantamento em uma matriz operacional. "Fonte consultada" significa que a página, documentação ou consulta foi examinada. "Extração realizada" significa que um arquivo ou resultado foi efetivamente obtido. As duas situações não são equivalentes.
+
+### Portal da Transparência — dados abertos e API
+
+Além das consultas na interface web, o Portal oferece arquivos CSV de emendas e de documentos de despesa, com atualização diária indicada na página de Dados Abertos.
+
+Páginas:
+- Dados Abertos: https://portaldatransparencia.gov.br/download-de-dados
+- Emendas Parlamentares: https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares
+- Documentos de Emendas: https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos
+- Swagger da API: https://api.portaldatransparencia.gov.br/swagger-ui/index.html
+
+A documentação da API lista, entre outros, estes recursos:
+- `GET /api-de-dados/emendas`: consulta emendas parlamentares;
+- `GET /api-de-dados/emendas/documentos/{codigo}`: consulta documentos relacionados a uma emenda pelo código;
+- `GET /api-de-dados/emendas/favorecido`: consulta emendas recebidas por favorecido;
+- `GET /api-de-dados/emendas/convenios`: consulta a relação entre emendas e convênios;
+- `GET /api-de-dados/emendas/transferencias-especiais/plano-de-trabalho`: consulta planos de trabalho de transferências especiais;
+- `GET /api-de-dados/emendas/parcerias` e `/plano-de-trabalho`: consultas de parcerias e planos de trabalho.
+
+A API exige observar os parâmetros e a autenticação descritos no Swagger. Os arquivos CSV e os endpoints permitem extrações reproduzíveis e são preferíveis a copiar tabelas manualmente.
+
+Para o caso 201527350020, a existência de 17 documentos relacionados na página detalhada indica que a consulta de documentos deve ser uma das próximas extrações. O identificador de cada documento, a fase da despesa, a nota de empenho e o favorecido precisam ser preservados em tabela separada, pois uma emenda pode estar associada a vários documentos.
+
+### Tesouro Transparente — delimitação exata do conjunto
+
+Conjunto de dados:
+https://www.tesourotransparente.gov.br/ckan/dataset/emendas-parlamentares-individuais-e-de-bancada
+
+Recurso CSV:
+https://www.tesourotransparente.gov.br/ckan/dataset/83e419da-1552-46bf-bfc3-05160b2c46c9/resource/66d69917-a5d8-4500-b4b2-ef1f5d062430/download/emendas-parlamentares.csv
+
+Metadados:
+https://www.tesourotransparente.gov.br/ckan/dataset/83e419da-1552-46bf-bfc3-05160b2c46c9/resource/cb87c4ee-7c3e-4e38-89ef-6413bc4cc45b/download/Metadados-Emendas.pdf
+
+A série começa em janeiro de 2015, tem frequência mensal e permanece em atualização. A unidade de medida é R$ 1,00. O regime de apropriação é caixa e os dados são extraídos do SIAFI a partir de documentos do tipo Ordem Bancária (OB).
+
+O dicionário lista as seguintes colunas:
+1. Nome do ente;
+2. UF;
+3. Ano de referência;
+4. Mês de referência;
+5. Tipo de ente (estado ou município);
+6. Número da Ordem Bancária (OB);
+7. CNPJ do favorecido da Ordem Bancária;
+8. Nome do favorecido da Ordem Bancária;
+9. Tipo de emenda parlamentar (individual ou bancada);
+10. Indicador de transferência especial;
+11. Categoria econômica da despesa (capital ou corrente);
+12. Valor repassado.
+
+Limitação de cobertura: o conjunto contempla transferências de emendas individuais e de bancada para estados, municípios e Distrito Federal. A metodologia do dicionário filtra modalidades de aplicação de transferência a estados e municípios (30, 31, 32, 35, 36, 40, 41, 42, 45 e 46). Portanto, não representa toda a execução de cada emenda e não cobre, por exemplo, despesas classificadas como aplicações diretas (modalidade 90).
+
+O conjunto não apresenta, nas 12 colunas descritas no dicionário, o código individual da emenda nem o nome do parlamentar. Assim, sua unidade é o registro de repasse/ordem bancária, e não a emenda individual. É particularmente útil para conferir pagamentos a entes federativos e favorecidos, mas o cruzamento com uma emenda específica dependerá da disponibilidade de número de OB, CNPJ, localidade e correspondência com documentos do Portal ou do SIAFI.
+
+Para o caso de Muritiba, o conjunto pode ajudar a verificar a parcela transferida por ordem bancária, mas não deve ser usado para validar o componente de R$ 12.500,00 classificado no SIOP como modalidade 90.
+
+### Siga Brasil — fonte de pagamento e favorecido
+
+Página oficial:
+https://www12.senado.leg.br/orcamento/sigabrasil
+
+Painel Emendas:
+https://www9qs.senado.leg.br/extensions/Siga_Brasil_Emendas/Siga_Brasil_Emendas.html
+
+O Senado descreve o Painel Emendas como ferramenta pública para acompanhar o caminho do orçamento autorizado até os favorecidos do pagamento. O tutorial oficial indica que:
+- "Emenda (ano)" seleciona o exercício;
+- "Emendas por autor" permite localizar o parlamentar;
+- "Pago (inclui RP)" representa o valor efetivamente desembolsado, incluindo restos a pagar;
+- a coluna "Emenda (Número/Ano)" identifica a emenda;
+- "Favorecido do pagamento" permite filtrar a mesma emenda e consultar município/UF do favorecido.
+
+O informativo metodológico do Painel Favorecido Pagamento explica que os favorecidos da ordem bancária são vinculados ao empenho e ao PTRES por regras de associação. Para o período de 2015 a 2022, o documento informa efetividade média aproximada de 99,6% na ligação entre favorecido e empenho e 99,8% entre favorecido e classificação orçamentária. Essas médias são indicadores do tratamento metodológico do painel, não uma garantia de correspondência perfeita em cada registro. O próprio documento ressalva que existem casos sem associação viável e possíveis diferenças entre dados de pagamento e empenho.
+
+Para o caso 0020/2015, o procedimento é selecionar 2015, localizar Acelino Popó, identificar a emenda 20 e consultar "Pago (inclui RP)". Depois, usar o mesmo número/ano no quadro "Favorecido do pagamento". A consulta específica não foi concluída nesta etapa; portanto, não há resultado de favorecido do Siga Brasil registrado como observado.
+
+### Documentos oficiais do caso de teste e uma ressalva de classificação
+
+O espelho da emenda disponibilizado pela Comissão Mista de Orçamento identifica a emenda 27350020, de Acelino Popó, modalidade individual, localidade Muritiba, funcional programática 27.812.2035.5450, subtítulo Muritiba-BA, GND 4, modalidade de aplicação 40, RP 6 e valor acrescido de R$ 500.000,00.
+
+Fonte:
+https://www.camara.leg.br/internet/comissao/index/mista/orca/orcamento/OR2015/emendas/despesa/ANDRELUF_AV_LOA_AUTOR2_2735.pdf#page=20
+
+O extrato do Diário Oficial da União de 7 de dezembro de 2015 registra contrato de repasse 1025443-39/2015/ME/CAIXA, convenente Município de Muritiba, objeto de construção do estádio de futebol do Distrito de São José do Itaporã, recursos da União de R$ 487.500,00, Programa de Trabalho 27812203554502195 e nota de empenho 2015NE800349, de 11/11/2015. O extrato também registra contrapartida municipal de R$ 7.500,00.
+
+Fonte:
+https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2015/dou3_2015_12_07.pdf#page=88
+
+Ressalva importante: o espelho original da emenda apresenta os R$ 500.000,00 inteiramente na modalidade 40 (transferências a municípios). Na consulta de execução do SIOP, porém, os itens positivos encontrados foram R$ 487.500,00 na modalidade 40 e R$ 12.500,00 na modalidade 90 (aplicações diretas). A soma coincide com R$ 500.000,00, mas a composição por modalidade mudou entre o orçamento aprovado e os registros executórios consultados. O contrato de repasse no DOU confirma a parcela de R$ 487.500,00 e sua nota de empenho; não confirma, por si só, a destinação específica dos R$ 12.500,00 do item de modalidade 90. Essa parcela deve permanecer como pendência até a verificação do documento de despesa correspondente.
+
+O Portal registra R$ 0,00 no campo "Valor da Emenda (Pago)" e R$ 500.000,00 em "Restos a Pagar Pagos". Para interpretar a execução, deve-se distinguir pagamento do exercício e pagamento de restos a pagar. O Siga Brasil é uma fonte apropriada para conferir a coluna "Pago (inclui RP)", mas a consulta individual ainda não foi realizada.
+
+### Matriz final de uso das fontes
+
+| Fonte | Principal unidade observada | Campos ou chaves centrais | Uso indicado | Limitação central | Status |
+|---|---|---|---|---|---|
+| Portal da Transparência - emendas | Emenda | Código, autor, ano, tipo, localidade, ação e valores | Identificação e acompanhamento da emenda | Uma emenda pode se desdobrar em vários documentos e favorecidos | Consulta individual realizada; documentos ainda por extrair |
+| Portal da Transparência - documentos | Documento de despesa | Código da emenda, NE/NS/OB, fase, favorecido e valor | Detalhar empenho, liquidação e pagamento | É necessário relacionar vários documentos à emenda | Interface e API identificadas; caso ainda por extrair integralmente |
+| SIOP - RDF/SPARQL | Item de despesa | URI, RP, órgão, função, ação, localizador e valores | Classificação e execução orçamentária | A URI do item não é o código da emenda | Extração RP 6 de 2015 realizada |
+| SIOP - painel/BI Emendas | Emenda e agregações | Ano, autor, número, ação, localizador e métrica | Valor aprovado/dotação por número da emenda | É necessário selecionar a origem/métrica apropriada | Painel agregado examinado; consulta BI individual pendente |
+| SIAFI via SIOP BI | Empenho, liquidação e pagamento | PTRES, número da emenda, NE, valores executados | Execução financeira detalhada por RP 6/RP 7 | Métricas de origem SIAFI não são equivalentes às de origem SIOP | Manual examinado; extração pendente |
+| Siga Brasil | Emenda, pagamento e favorecido | Emenda número/ano, autor, Pago (inclui RP), município/UF do favorecido | Validar pagamento e favorecidos | O painel usa regras de associação de favorecido, empenho e PTRES, com exceções | Método documentado; consulta do caso pendente |
+| Tesouro Transparente | Ordem bancária/repasse | OB, CNPJ, nome do favorecido, ente, ano/mês, tipo e valor | Conferir transferências para estados e municípios | Não cobre todas as modalidades; não traz código individual da emenda nas colunas descritas | Metadados examinados; CSV ainda não processado |
+| Transferegov - Transferências Especiais | Emenda/plano de ação/pagamento | Identificadores próprios do módulo, parlamentar, ente, ano, situação | Estudar emendas Pix | Escopo restrito a transferências especiais | API e modelo identificados; extração pendente |
+| IBGE | Município/ano | Código IBGE, população, PIB e indicadores | Normalização territorial e cálculo per capita | Indicadores têm periodicidades e conceitos próprios | Fonte identificada |
+| Siconfi | Ente/conta/período | Código do ente, conta contábil, exercício e período | Indicadores fiscais e orçamentários locais | Exige seleção e harmonização de demonstrativos | API identificada |
+| TSE | Candidato/eleição/localidade | Identificador de candidatura, partido, município, votação | Contexto eleitoral | Correspondência parlamentar-candidato exige harmonização | Fonte identificada |
+| Câmara dos Deputados | Emenda/proposição/deputado/documento | Código de autor, número da emenda, proposição e documentos | Autoria e processo de elaboração do orçamento | Nem todos os dados de tramitação equivalem à execução | Espelho da emenda 27350020 localizado |
+| Ipea | Estudo/publicação | Referência bibliográfica, período e unidade do estudo | Fundamentação e métodos | Não substitui bases administrativas primárias | Estudos identificados |
+| TCU | Auditoria/acórdão/processo | Número de processo, acórdão e objeto | Controle, transparência e rastreabilidade | Fonte documental, não painel longitudinal de emendas | Fonte identificada |
+
+### Conclusão do mapeamento
+
+O levantamento das fontes está concluído em nível exploratório e documental. Foram identificadas as bases centrais, as fontes de validação, as fontes especializadas por modalidade e as bases complementares para cruzamentos territoriais, fiscais e eleitorais.
+
+O caso da emenda 201527350020 demonstrou uma estratégia viável de ligação entre registros: código de emenda no Portal, número individual no espelho da CMO, classificação funcional-programática e localizador no SIOP, e nota de empenho/contrato de repasse no Diário Oficial da União. A identidade da emenda e a correspondência da programação estão documentadas. A composição entre modalidades de aplicação e a identificação integral dos pagamentos e favorecidos ainda precisam ser aprofundadas em documentos específicos.
+
+Para a etapa seguinte da iniciação científica, recomenda-se não ampliar indiscriminadamente o número de fontes. A prioridade deve ser construir uma base integrada a partir do Portal da Transparência e do SIOP, usando SIAFI/Siga Brasil para conferir a execução financeira e selecionando IBGE, Siconfi e TSE somente conforme a pergunta de pesquisa que vier a ser definida com o orientador.
+
+O levantamento não constitui ainda uma avaliação causal do efeito das emendas sobre desenvolvimento, nem define a pergunta final da pesquisa. Ele estabelece a infraestrutura de dados, as unidades de observação, os identificadores possíveis e as limitações que devem orientar a formulação do problema de pesquisa.
