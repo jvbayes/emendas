@@ -1034,3 +1034,47 @@ A distinção é metodologicamente importante: a fase "Pagamento" exibida na tab
 - Os pagamentos e documentos de arrecadação/retencão ainda precisam ser reconciliados com o resumo de R$ 500.000,00 em restos a pagar pagos.
 - A identificação e abertura do convênio/acordo relacionado ainda estão pendentes.
 - A próxima etapa é abrir o convênio e, se disponível, consultar o detalhamento individual dos documentos 2015NE800752, 2015NE800349, 2017OB801496, 2019OB800243 e 2019DF800210.
+
+
+### Convênio relacionado à emenda 201527350020
+
+A expansão da seção "Convênios e outros acordos relacionados (1)" do Portal da Transparência apresentou um registro:
+
+| Campo | Informação |
+|---|---|
+| Data de publicação | 07/12/2015 |
+| Convenente | Município de Muritiba |
+| Objeto | Construção do Estádio de Futebol do Distrito de São José do Itaporã, no município de Muritiba/BA - 1ª etapa |
+| Número no Portal | 821152 |
+| Valor | R$ 487.500,00 |
+
+O valor e o objeto são compatíveis com o contrato de repasse mencionado no extrato do Diário Oficial da União, que registra R$ 487.500,00 de recursos da União para o Município de Muritiba, destinados à construção do estádio no Distrito de São José do Itaporã.
+
+O extrato do DOU apresenta o identificador 1025443-39/2015/ME/CAIXA, enquanto a tela do Portal apresenta o número 821152. Esses números não são iguais e não devem ser tratados como o mesmo identificador sem consultar os metadados ou o detalhe do instrumento. A correspondência é sustentada, neste levantamento, pela coincidência de convenente, objeto, data aproximada e valor.
+
+Fonte do extrato do DOU:
+https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2015/dou3_2015_12_07.pdf#page=88
+
+### Consolidação documental do caso de teste
+
+Com a consulta da segunda página dos documentos e a expansão do convênio relacionado, foram obtidos:
+- 2 empenhos de 2015, totalizando R$ 500.000,00;
+- 5 documentos de liquidação, com valores apresentados como R$ 0,00;
+- 5 documentos classificados como pagamento, além de um documento `2019DF800210` também classificado pelo Portal na fase "Pagamento";
+- 1 convênio relacionado, no valor de R$ 487.500,00, em favor do Município de Muritiba.
+
+A soma dos dois empenhos originais é exatamente R$ 500.000,00: R$ 487.500,00 em favor do Município de Muritiba e R$ 12.500,00 em favor da Caixa Econômica Federal.
+
+O convênio de R$ 487.500,00 corresponde ao empenho `2015NE800349` em favor do Município de Muritiba e ao item positivo do SIOP na modalidade 40 - Transferências a Municípios. O empenho de R$ 12.500,00 em favor da Caixa Econômica Federal coincide com o item positivo do SIOP na modalidade 90 - Aplicações Diretas.
+
+A lista de documentos mostra pagamentos ao município em 2017 e 2019. Na primeira página, os documentos de 2017 incluem duas ordens bancárias de R$ 243.750,00 e um lançamento negativo de R$ 243.750,00. Na segunda página, os pagamentos ao município totalizam R$ 243.750,00. A soma líquida dos documentos positivos e negativos apresentados em favor do município é compatível com R$ 487.500,00, que é o valor do convênio.
+
+A lista também apresenta documentos em favor da Caixa Econômica Federal em 2019, incluindo `2019OB800243` de R$ 249.433,67 e `2019DF800210` de R$ 18.918,85. Esses valores não devem ser somados automaticamente ao valor do convênio municipal nem interpretados como pagamentos adicionais da emenda sem consultar o conteúdo dos documentos e a natureza dos lançamentos. O documento de tipo DF, em particular, precisa de classificação antes de ser tratado como transferência a favorecido.
+
+O resumo da emenda informa R$ 500.000,00 em restos a pagar pagos. A documentação exibida permite relacionar a parcela de R$ 487.500,00 ao convênio municipal e à programação orçamentária, mas a conciliação completa dos documentos em favor da Caixa e do total informado no resumo ainda não foi demonstrada. A confirmação depende de abrir os documentos no Portal/SIAFI e verificar a espécie documental, a ordem bancária efetivamente liquidada, eventuais estornos e o vínculo com o PTRES.
+
+### Encerramento da coleta documental do caso
+
+A coleta do resumo da emenda, dos 17 documentos listados e do convênio relacionado foi concluída a partir das telas do Portal da Transparência fornecidas nesta pesquisa.
+
+A conciliação financeira detalhada permanece parcialmente pendente. Não se deve declarar que os valores individuais de todos os documentos explicam integralmente o total de R$ 500.000,00 em restos a pagar pagos até que a natureza dos documentos e os lançamentos de estorno/reemissão tenham sido conferidos.
