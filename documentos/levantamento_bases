@@ -945,3 +945,50 @@ O caso da emenda 201527350020 demonstrou uma estratégia viável de ligação en
 Para a etapa seguinte da iniciação científica, recomenda-se não ampliar indiscriminadamente o número de fontes. A prioridade deve ser construir uma base integrada a partir do Portal da Transparência e do SIOP, usando SIAFI/Siga Brasil para conferir a execução financeira e selecionando IBGE, Siconfi e TSE somente conforme a pergunta de pesquisa que vier a ser definida com o orientador.
 
 O levantamento não constitui ainda uma avaliação causal do efeito das emendas sobre desenvolvimento, nem define a pergunta final da pesquisa. Ele estabelece a infraestrutura de dados, as unidades de observação, os identificadores possíveis e as limitações que devem orientar a formulação do problema de pesquisa.
+
+
+### Detalhamento dos documentos relacionados à emenda 201527350020 — página 1 de 2
+
+Em consulta à lista "Documentos relacionados (17)" da página da emenda no Portal da Transparência, foram transcritos os dez registros exibidos na primeira página.
+
+Dados gerais da consulta:
+- Código da emenda: 201527350020;
+- Autor: Acelino Popó;
+- Exercício da emenda: 2015;
+- Localidade: Muritiba - BA;
+- Total informado pelo Portal: R$ 500.000,00 empenhados;
+- Restos a pagar pagos informados no resumo: R$ 500.000,00.
+
+Registros observados na página 1:
+
+| Data | Fase | Documento | Favorecido | Valor |
+|---|---|---|---|---:|
+| 10/11/2015 | Empenho | 2015NE800752 | Caixa Econômica Federal - CNPJ 00.360.305/0001-04 | R$ 12.500,00 |
+| 11/11/2015 | Empenho | 2015NE800349 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 487.500,00 |
+| 31/12/2015 | Liquidação | 2015NS008619 | Não informado | R$ 0,00 |
+| 31/12/2015 | Liquidação | 2015NS006533 | Campo de favorecido sem identificação inequívoca na transcrição | R$ 0,00 |
+| 15/09/2017 | Liquidação | 2017NS003102 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 0,00 |
+| 29/11/2017 | Liquidação | 2017NS006301 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 0,00 |
+| 29/11/2017 | Pagamento | 2017OB801495 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 243.750,00 |
+| 29/11/2017 | Pagamento | 2017OB801496 | Município de Muritiba - CNPJ 13.828.504/0001-46 | -R$ 243.750,00 |
+| 29/11/2017 | Pagamento | 2017OB801494 | Município de Muritiba - CNPJ 13.828.504/0001-46 | R$ 243.750,00 |
+| 30/11/2017 | Liquidação | 2017NS003379 | Não informado | R$ 0,00 |
+
+A primeira página evidencia dois empenhos originais que somam exatamente R$ 500.000,00:
+- R$ 487.500,00 em favor do Município de Muritiba;
+- R$ 12.500,00 em favor da Caixa Econômica Federal.
+
+A ordem bancária 2017OB801496 aparece com valor negativo de R$ 243.750,00. Não se deve classificá-la automaticamente como estorno ou cancelamento sem abrir o documento e verificar sua natureza. Os registros positivos 2017OB801495 e 2017OB801494, combinados com o registro negativo, não bastam para reconstituir toda a movimentação financeira, pois ainda há a segunda página da lista e o detalhamento dos documentos.
+
+A soma dos empenhos por favorecido coincide com o valor total empenhado no resumo do Portal. Isso também esclarece a decomposição encontrada no SIOP: R$ 487.500,00 na modalidade 40, associada à transferência ao município, e R$ 12.500,00 na modalidade 90, associada à Caixa Econômica Federal. Essa correspondência de valores e modalidades é uma evidência adicional de integração entre as fontes; os números dos documentos do Portal constituem a próxima chave para rastrear a execução no SIAFI.
+
+### Pendências da consulta documental
+
+A lista contém 17 documentos, mas esta transcrição cobre apenas os dez registros da página 1 de 2. Faltam:
+1. Transcrever os sete documentos da página 2.
+2. Abrir os documentos de empenho 2015NE800752 e 2015NE800349 para verificar a descrição detalhada, PTRES e campos de classificação.
+3. Abrir as ordens bancárias 2017OB801495, 2017OB801496 e 2017OB801494 para identificar a natureza dos valores positivos e negativo.
+4. Expandir o convênio ou acordo relacionado para registrar número, objeto, vigência, valor e situação.
+5. Reconciliar os documentos com o total de R$ 500.000,00 em restos a pagar pagos informado no resumo da emenda.
+
+Situação: primeira página dos documentos transcrita; os sete registros restantes e o convênio ainda não foram examinados.
