@@ -8,7 +8,7 @@ O caso é um teste de correspondência entre bases. Não constitui uma amostra r
 
 ## 2. Identificação no Portal da Transparência
 
-**[Página da emenda no Portal](https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=201527350020&codigoTipoEmenda=2)**
+[Página da emenda no Portal](https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=201527350020&codigoTipoEmenda=2)
 
 | Campo | Informação |
 |---|---|
@@ -32,7 +32,7 @@ O valor pago no exercício e os restos a pagar pagos aparecem em campos distinto
 
 ## 3. Correspondência com o documento da CMO
 
-O relatório setorial da Comissão Mista de Orçamento identifica a emenda **27350020**, de Acelino Popó, com:
+O relatório setorial da Comissão Mista de Orçamento identifica a emenda 27350020, de Acelino Popó, com:
 - localizador Muritiba–BA;
 - funcional programática 27.812.2035.5450.2195;
 - GND 4;
@@ -40,7 +40,7 @@ O relatório setorial da Comissão Mista de Orçamento identifica a emenda **273
 - RP 6;
 - valor aprovado de R$ 500.000,00.
 
-**Documento:** [Relatório de emendas individuais da CMO — 2015, página 20](https://www.camara.leg.br/internet/comissao/index/mista/orca/orcamento/or2015/emendas/despesa/ANDRELUF_AV_LOA_AUTOR2_2735.pdf#page=20).
+Documento: [Relatório de emendas individuais da CMO — 2015, página 20](https://www.camara.leg.br/internet/comissao/index/mista/orca/orcamento/or2015/emendas/despesa/ANDRELUF_AV_LOA_AUTOR2_2735.pdf#page=20).
 
 O código apresentado no documento da CMO e o código completo apresentado no Portal têm formatos diferentes. A correspondência foi verificada pelo exercício, autor, número, localidade, programação e valor; os códigos não devem ser tratados como se fossem literalmente idênticos.
 
@@ -66,7 +66,7 @@ Também foi observada diferença na descrição textual do programa entre fontes
 ## 5. Correspondência com o Diário Oficial da União e o convênio
 
 O extrato do Diário Oficial da União de 7 de dezembro de 2015 registra:
-- contrato de repasse **1025443-39/2015/ME/CAIXA**;
+- contrato de repasse 1025443-39/2015/ME/CAIXA;
 - convenente: Município de Muritiba;
 - objeto: construção do Estádio de Futebol do Distrito de São José do Itaporã;
 - recursos da União: R$ 487.500,00;
@@ -74,7 +74,7 @@ O extrato do Diário Oficial da União de 7 de dezembro de 2015 registra:
 - nota de empenho: 2015NE800349, de 11/11/2015;
 - contrapartida municipal: R$ 7.500,00.
 
-**Fonte:** [Diário Oficial da União — 7 de dezembro de 2015, página 88](https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2015/dou3_2015_12_07.pdf#page=88).
+Fonte: [Diário Oficial da União — 7 de dezembro de 2015, página 88](https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2015/dou3_2015_12_07.pdf#page=88).
 
 O Portal da Transparência apresenta um convênio relacionado à emenda:
 
@@ -132,14 +132,14 @@ Os documentos de 2019 em favor da Caixa somam nominalmente R$ 268.352,52. Não d
 
 ## 7. O que o teste permite concluir — e o que não permite
 
-**Correspondências sustentadas pelos registros consultados:**
+Correspondências sustentadas pelos registros consultados:
 - a identificação da emenda no Portal é consistente com o documento da CMO;
 - a classificação funcional-programática e o localizador são consistentes com os itens encontrados no SIOP;
 - os valores positivos encontrados no SIOP somam R$ 500.000,00;
 - o empenho de R$ 487.500,00 em favor do Município de Muritiba é consistente com o convênio e com o contrato de repasse publicado no DOU;
 - os pagamentos listados em favor do município, considerados os lançamentos positivos e negativos, são compatíveis com o valor de R$ 487.500,00 do convênio.
 
-**Pendências e limites:**
+Pendências e limites:
 - a conciliação integral dos R$ 500.000,00 indicados pelo Portal como restos a pagar pagos não foi demonstrada;
 - a natureza dos documentos em favor da Caixa precisa ser conferida no detalhamento do SIAFI;
 - o registro 2019DF800210 precisa de classificação documental antes de ser somado como transferência;
@@ -154,4 +154,4 @@ Os documentos de 2019 em favor da Caixa somam nominalmente R$ 268.352,52. Não d
 - [Levantamento consolidado das bases](levantamento_bases.md)
 - [Registro integral das consultas](historico_levantamento.md)
 
-**Síntese:** o teste documenta uma correspondência consistente entre Portal, CMO, SIOP e DOU para a identificação da emenda e de parte de sua execução. A conciliação financeira de todos os documentos permanece incompleta.
+Síntese: o teste documenta uma correspondência consistente entre Portal, CMO, SIOP e DOU para a identificação da emenda e de parte de sua execução. A conciliação financeira de todos os documentos permanece incompleta.
