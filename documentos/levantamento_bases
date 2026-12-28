@@ -634,3 +634,31 @@ O Portal da Transparência e o SIOP foram efetivamente explorados. O SIOP fornec
 A documentação do SIOP revelou que a extração de itens orçamentários por SPARQL e o detalhamento individual por emenda pertencem a estruturas distintas. O número da emenda pode ser consultado por meio do painel específico e de métricas da origem EMENDAS no BI, enquanto a execução financeira por emenda RP 6 pode ser detalhada com métricas de origem SIAFI.
 
 O mapeamento das fontes está suficientemente desenvolvido para apresentar uma visão comparativa ao orientador. A etapa de integração ainda não está concluída: depende da confirmação da correspondência entre emenda, item orçamentário, documentos de despesa e pagamentos. As fontes complementares foram identificadas, mas nem todas tiveram seus dicionários e arquivos examinados.
+
+
+### Consulta específica para testar a emenda 201527350020
+
+Foi criada uma consulta SPARQL específica para procurar, no grafo orçamentário de 2015, itens que coincidam com a classificação apresentada pelo Portal da Transparência para a emenda de Acelino Popó.
+
+Critérios utilizados:
+- RP: 6;
+- Função: 27 - Desporto e lazer;
+- Subfunção: 812 - Desporto comunitário;
+- Programa: 2035 - Esporte, Cidadania e Desenvolvimento;
+- Ação: 5450 - Implantação e Modernização de Infraestrutura para Esporte Educacional, Recreativo e de Lazer;
+- Localizador contendo "Muritiba".
+
+Arquivo da consulta:
+`scripts/consulta_siop_teste_emenda_201527350020.rq`
+
+A consulta retorna os identificadores dos itens compatíveis, sua classificação orçamentária e os valores empenhados, liquidados e pagos.
+
+Interpretação: essa busca é um teste de compatibilidade entre classificações e localidade. Mesmo que retorne registros, isso não comprova isoladamente que eles pertençam à emenda 201527350020. Para confirmar a ligação, é necessário obter o número da emenda no detalhamento apropriado do SIOP ou o identificador correspondente no PTRES/SIAFI.
+
+O manual público do painel de emendas individuais informa que os resultados podem ser agrupados por autor, número da emenda, ação orçamentária e localizador. Já o manual do BI esclarece que a métrica "Emenda Aprovada (Dotação Atual)", da origem EMENDAS/SIOP, é a métrica adequada para detalhamento por número de emenda; as métricas gerais de dotação do SIOP não devem ser interpretadas como detalhamento por emenda.
+
+### Resultado do teste de integração
+
+Situação atual: consulta específica criada, mas ainda não executada no endpoint SPARQL. Portanto, não há resultado confirmado sobre a existência de itens de despesa com a combinação de função, subfunção, programa, ação e localizador da emenda 201527350020.
+
+A próxima verificação é executar a consulta e, em paralelo, consultar o painel público do SIOP com ano 2015, autor Acelino Popó e agrupamentos por número da emenda, ação e localizador. Se o painel retornar a emenda número 20 com ação 5450 e localizador correspondente a Muritiba, teremos uma evidência de correspondência entre os dados agregados do painel e o registro do Portal. A confirmação da execução financeira deve ser feita em fonte que disponibilize os valores por emenda, como o cubo de emendas/SIAFI ou o Siga Brasil.
